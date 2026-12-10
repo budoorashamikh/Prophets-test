@@ -141,7 +141,7 @@
           </button>
         </div>
 
-<!-- شبكة اختيار الأنبياء في الوضع المخصص -->
+        <!-- شبكة اختيار الأنبياء في الوضع المخصص -->
         <div id="custom-prophets-box" class="hidden mb-6 text-start">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div id="select-prophet-title" class="font-bold text-base text-black">اخْتَارِي النَّبِيَّ أَوْ أَكْثَرَ:</div>
@@ -155,6 +155,12 @@
           </div>
           <div id="prophets-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
+
+        <button id="start-game-btn" type="button"
+          class="btn-palette w-full sm:w-auto px-12 py-3.5 rounded-2xl bg-[#657166] text-white font-bold text-xl shadow-md disabled:opacity-40 disabled:cursor-not-allowed">
+          ابْدَئِي
+        </button>
+      </div>
     </main>
 
     <!-- شاشة اللعب -->
@@ -310,7 +316,9 @@
         title: "هَلْ تَعْرِفِينَ أَنْبِيَاءَكِ؟",
         modeAll: "جَمِيعُ الْأَنْبِيَاءِ",
         modeCustom: "مُخَصَّصٌ",
-        selectProphet: "اخْتَارِي النَّبِيَّ:",
+        selectProphet: "اخْتَارِي نَبِيًّا أَوْ أَكْثَرَ:",
+        selectedCount: (pCount, qCount) => `الْمُخْتَارُ: ${toArabicNum(pCount)} (${toArabicNum(qCount)} سُؤَالًا)`,
+        clearSelection: "إِلْغَاءُ التَّحْدِيدِ",
         startBtn: "ابْدَئِي",
         roundsTitle: "الْجَوْلَاتُ",
         roundName: (n) => `الْجَوْلَةُ ${toArabicNum(n)}`,
@@ -354,7 +362,9 @@
         title: "Do You Know Your Prophets?",
         modeAll: "All Prophets",
         modeCustom: "Custom",
-        selectProphet: "Select a Prophet:",
+        selectProphet: "Select One or More Prophets:",
+        selectedCount: (pCount, qCount) => `Selected: ${pCount} (${qCount} questions)`,
+        clearSelection: "Clear Selection",
         startBtn: "Start",
         roundsTitle: "Rounds",
         roundName: (n) => `Round ${n}`,
@@ -637,13 +647,13 @@
         qAr: "أَيُّ فَائِدَةٍ تَتَّفِقُ مَعَ قَوْلِهِ تَعَالَى: <span class='quran-text'>«وَعَصَى آدَمُ رَبَّهُ فَغَوَى * ثُمَّ اجْتَبَاهُ رَبُّهُ فَتَابَ عَلَيْهِ وَهَدَى»</span> (طه ١٢١–١٢٢)؟",
         qEn: "Which lesson aligns with Allah's words: <span class='quran-text'>\"And Adam disobeyed his Lord and erred. Then his Lord chose him and turned to him in forgiveness and guided [him]\"</span> (Ta-Ha 20:121-122)?",
         optsAr: [
-          "اِجْتِبَاءُ اللَّهِ لِعَبْدِهِ وَتَوْبَتُهُ عَلَيْهِ وَهِدَايَتُهُ بَعْدَ الزَّلَّةِ",
+          "اِجْتِبَاءُ اللَّهِ لِعَبْدِهِ وَتَوْبَتُهُ عَلَيْهِ وَهِدَايَتُهُ بَعْدَ الزَّلَّةِ لِحِكْمَةٍ تَقْتَضِي عِمَارَةَ الْأَرْضِ وَوُجُودَ الْخَيْرِ وَالرُّسُلِ",
           "اِنْقِطَاعُ الْعَمَلِ بِمُجَرَّدِ الْوُقُوعِ فِي الزَّلَّةِ",
           "اِسْتِحَالَةُ جَبْرِ الْخَطَأِ بَعْدَ النَّهْيِ",
           "إِسْقَاطُ التَّكْلِيفِ عَنْ ذُرِّيَّتِهِ"
         ],
         optsEn: [
-          "Allah's choosing of His servant, accepting his repentance, and guiding him after a slip",
+          "Allah's choosing of His servant, accepting his repentance, and guiding him after a slip for a wisdom that brings about the habitation of the earth and the sending of Prophets",
           "Cessation of deeds upon falling into a slip",
           "Impossibility of rectifying a mistake after prohibition",
           "Lifting of accountability from his descendants"
@@ -815,8 +825,8 @@
         qEn: "Match each event in the story of Nuh (peace be upon him) with its corresponding Quranic verse:",
         pairs: [
           {
-            leftAr: "تَمَسُّكُ قَوْمِ نُوحٍ بِأَصْنَامِهِمُ ",
-            leftEn: "Nuh's people clinging to their idols",
+            leftAr: "تَمَسُّكُ قَوْمِ نُوحٍ بِأَصْنَامِهِمُ الْخَمْسَةِ",
+            leftEn: "Nuh's people clinging to their five idols",
             rightAr: "«وَقَالُوا لَا تَذَرُنَّ آلِهَتَكُمْ وَلَا تَذَرُنَّ وَدًّا وَلَا سُوَاعًا وَلَا يَغُوثَ وَيَعُوقَ وَنَسْرًا» (٢٣) نُوحٌ",
             rightEn: "\"And said, 'Never leave your gods and never leave Wadd or Suwa' or Yaghuth and Ya'uq and Nasr.'\" (71:23) Nuh"
           },
@@ -876,8 +886,8 @@
       },
       {
         id: 19, prophet: "hud", type: "mcq",
-        qAr: "مَا أَسْمَاءُ الْأَصْنَامِ الثَّلَاثَةِ لِقَوْمِ هُودٍ، وَبِمَ ظَنُّوا الْعَارِضَ فِي قَوْلِهِ تَعَالَى: <span class='quran-text'>«فَلَمَّا رَأَوْهُ عَارِضًا مُسْتَقْبِلَ أَوْدِيَتِهِمْ قَالُوا هَذَا عَارِضٌ.... »</span> (الْأَحْقَافِ ٢٤)؟",
-        qEn: "What were the names of the three idols of Hud's people, and what did they think the approaching cloud was in: <span class='quran-text'>\"And when they saw it as a cloud approaching their valleys, they said, 'This is a cloud bringing us ...'\"</span> (Al-Ahqaf 46:24)?",
+        qAr: "مَا أَسْمَاءُ الْأَصْنَامِ الثَّلَاثَةِ لِقَوْمِ هُودٍ، وَبِمَ ظَنُّوا الْعَارِضَ فِي قَوْلِهِ تَعَالَى: <span class='quran-text'>«فَلَمَّا رَأَوْهُ عَارِضًا مُسْتَقْبِلَ أَوْدِيَتِهِمْ قَالُوا هَذَا عَارِضٌ مُمْطِرُنَا»</span> (الْأَحْقَافِ ٢٤)؟",
+        qEn: "What were the names of the three idols of Hud's people, and what did they think the approaching cloud was in: <span class='quran-text'>\"And when they saw it as a cloud approaching their valleys, they said, 'This is a cloud bringing us rain'\"</span> (Al-Ahqaf 46:24)?",
         optsAr: [
           "صَدٌّ وَصُمُودٌ وَهَرَا، وَظَنُّوهُ سَحَابًا مُمْطِرًا بَيْنَمَا هُوَ رِيحٌ فِيهَا عَذَابٌ أَلِيمٌ",
           "وَدٌّ وَسُوَاعٌ وَيَغُوثُ، وَظَنُّوهُ فَجْرًا صَادِقًا",
@@ -900,8 +910,8 @@
       // --- 6. صالح عليه السلام ---
       {
         id: 20, prophet: "salih", type: "mcq",
-        qAr: "مَا الْآيَةُ الْبَيِّنَةُ الَّتِي أَرْسَلَهَا اللَّهُ فِتْنَةً لِقَوْمِ صَالِحٍ (ثَمُودَ) ؟",
-        qEn: "What clear sign did Allah send as a trial for the people of Salih (Thamud)",
+        qAr: "مَا الْآيَةُ الْبَيِّنَةُ الَّتِي أَرْسَلَهَا اللَّهُ فِتْنَةً لِقَوْمِ صَالِحٍ (ثَمُودَ) وَجَعَلَ لَهَا شِرْبًا وَلَهُمْ شِرْبَ يَوْمٍ مَعْلُومٍ؟",
+        qEn: "What clear sign did Allah send as a trial for the people of Salih (Thamud), assigning her a share of water and them a share on an appointed day?",
         optsAr: [
           "نَاقَةُ اللَّهِ",
           "الْعَصَا الْمُتَحَوِّلَةُ حَيَّةً",
@@ -925,7 +935,7 @@
         qAr: "مَا الْمُدَّةُ الَّتِي أَنْذَرَهُمْ صَالِحٌ بِهَا بَعْدَ عَقْرِ النَّاقَةِ، وَكَيْفَ كَانَتْ أَلْوَانُ وُجُوهِهِمْ فِي تِلْكَ الْأَيَّامِ؟",
         qEn: "How long did Salih warn them before the punishment would strike after they hamstrung the she-camel, and how did the colors of their faces change during those days?",
         optsAr: [
-          "ثَلَاثَةُ أَيَّامٍ؛ الْخَمِيسُ مُصْفَرَّةٌ، وَالْجُمُعَةُ مُحْمَرَّةٌ، وَالسَّبْتُ مُسْوَدَّةٌ، ثُمَّ جَاءَهُمُ الْعَذَابُ صَبِيحَةَ الْأَحَدِ",
+          "ثَلَاثَةُ أَيَّامٍ؛ الْخَمِيسُ وُجُوهُهُمْ مُصْفَرَّةٌ، وَالْجُمُعَةُ مُحْمَرَّةٌ، وَالسَّبْتُ مُسْوَدَّةٌ، ثُمَّ جَاءَهُمُ الْعَذَابُ صَبِيحَةَ الْأَحَدِ",
           "سَبْعَةُ أَيَّامٍ؛ الْأَوَّلُ بَيْضَاءُ وَالثَّانِي خَضْرَاءُ وَالثَّالِثُ زَرْقَاءُ",
           "أَرْبَعَةُ أَيَّامٍ دُونَ تَغَيُّرٍ فِي الْوُجُوهِ",
           "خَمْسَةُ أَيَّامٍ ثُمَّ نَجَوْا جَمِيعًا"
@@ -948,8 +958,8 @@
         qEn: "Match each event regarding Salih and Thamud with its corresponding text:",
         pairs: [
           {
-            leftAr: "إِقْرَارُ ثَمُودَ بِمَكَانَةِ صَالِحٍ الْعَالِيَةِ فِيهِمْ قَبْلَ دَعْوَتِهِ لَهُمْ",
-            leftEn: "Thamud acknowledging Salih’s respected status among them prior to his call",
+            leftAr: "قَوْلُ ثَمُودَ لِصَالِحٍ إِنَّهُ كَانَ مَرْجُوًّا فِيهِمْ قَبْلَ الدَّعْوَةِ",
+            leftEn: "Thamud telling Salih he had been a source of hope among them",
             rightAr: "«قَالُوا يَا صَالِحُ قَدْ كُنْتَ فِينَا مَرْجُوًّا قَبْلَ هَذَا» (٦٢) هُودٌ",
             rightEn: "\"They said, 'O Salih, you were among us a man of promise before this.'\" (11:62) Hud"
           },
@@ -960,7 +970,7 @@
             rightEn: "\"And to the Thamud [We sent] their brother Salih. He said, 'O my people, worship Allah; you have no deity other than Him.'\" (7:73) Al-A'raf"
           },
           {
-            leftAr: "إِرْسَالُ النَّاقَةِ امْتِحَانًا لِثَمُودَ",
+            leftAr: "إِرْسَالُ النَّاقَةِ فِتْنَةً وَامْتِحَانًا لِثَمُودَ",
             leftEn: "Sending the she-camel as a trial for Thamud",
             rightAr: "«إِنَّا مُرْسِلُو النَّاقَةِ فِتْنَةً لَهُمْ فَارْتَقِبْهُمْ وَاصْطَبِرْ» (٢٧) الْقَمَرُ",
             rightEn: "\"Indeed, We are sending the she-camel as trial for them, so watch them and be patient.\" (54:27) Al-Qamar"
@@ -1012,13 +1022,13 @@
         qAr: "فِي مُحَاجَّةِ إِبْرَاهِيمَ لِلَّذِي حَاجَّهُ فِي رَبِّهِ فِي قَوْلِهِ تَعَالَى: <span class='quran-text'>«أَلَمْ تَرَ إِلَى الَّذِي حَاجَّ إِبْرَاهِيمَ فِي رَبِّهِ أَنْ آتَاهُ اللَّهُ الْمُلْكَ إِذْ قَالَ إِبْرَاهِيمُ رَبِّيَ الَّذِي يُحْيِي وَيُمِيتُ قَالَ أَنَا أُحْيِي وَأُمِيتُ قَالَ إِبْرَاهِيمُ فَإِنَّ اللَّهَ يَأْتِي بِالشَّمْسِ مِنَ الْمَشْرِقِ فَأْتِ بِهَا مِنَ الْمَغْرِبِ فَبُهِتَ الَّذِي كَفَرَ»</span> (الْبَقَرَةِ ٢٥٨)، مَا سَبَبُ انْتِقَالِ إِبْرَاهِيمَ إِلَى حُجَّةِ الشَّمْسِ؟",
         qEn: "In Ibrahim's debate with the king in: <span class='quran-text'>\"Have you not considered the one who argued with Abraham about his Lord [merely] because Allah had given him kingship? When Abraham said, 'My Lord is the one who gives life and causes death,' he said, 'I give life and cause death.' Abraham said, 'Indeed, Allah brings up the sun from the east, so bring it up from the west.' So the disbeliever was overwhelmed [by astonishment]\"</span> (Al-Baqarah 2:258), why did Ibrahim shift to the argument of the sun?",
         optsAr: [
-          "إِقَامَةُ حُجَّةٍ قَاطِعَةٍ لَا يُمَكَّنُ مُدَّعِيهَا مِنَ الْمُعَارَضَةِ أَوِ التَّلْبِيسِ",
+          "إِقَامَةُ حُجَّةٍ قَاطِعَةٍ لَا يُمَكَّنُ مُدَّعِيهَا مِنَ الْمُعَارَضَةِ أَوِ التَّلْبِيسِ بَعْدَ أَنْ عَارَضَ الْمُحَاجُّ دَعْوَى الْإِحْيَاءِ وَالْإِمَاتَةِ بِقَتْلِ رَجُلٍ وَعَفْوِ آخَرَ",
           "اِسْتِسْلَامُ إِبْرَاهِيمَ لِادِّعَاءِ الْإِحْيَاءِ وَالْإِمَاتَةِ",
           "طَلَبُ مُعْجِزَةٍ عُمْرَانِيَّةٍ فَقَطْ",
           "تَأْجِيلُ الْمُنَاظَرَةِ إِلَى عَصْرٍ آخَرَ"
         ],
         optsEn: [
-          "To establish an irrefutable proof leaving no room for sophistry or ambiguity",
+          "To establish an irrefutable proof leaving no room for sophistry or ambiguity after the king misrepresented life and death by executing one man and sparing another",
           "Ibrahim's concession to the claim of giving life and death",
           "Requesting a purely architectural miracle",
           "Postponing the debate to another era"
@@ -1036,13 +1046,13 @@
         optsAr: [
           "«حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ» وَ«لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ لَكَ الْحَمْدُ وَلَكَ الْمُلْكُ لَا شَرِيكَ لَكَ»",
           "«رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً»",
-          "«أعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ»",
+          "«سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا»",
           "«رَبِّ اشْرَحْ لِي صَدْرِي»"
         ],
         optsEn: [
           "\"Hasbunallahu wa ni'mal-Wakil\" (Allah is sufficient for us, and He is the best Disposer of affairs) and \"There is no deity except You, Glory be to You, to You belongs praise and dominion, without partner\"",
           "\"Our Lord, give us good in this world\"",
-          "\"I seek refuge in Allah from the cursed Satan\"",
+          "\"Glory to Him who has subjected this to us\"",
           "\"My Lord, expand for me my breast\""
         ],
         ans: 0,
@@ -1101,8 +1111,8 @@
         qEn: "Match each event regarding Ibrahim (peace be upon him) with its corresponding text:",
         pairs: [
           {
-            leftAr: "أَمْرُ اللَّهِ لِلنَّار",
-            leftEn: "Allah's command to the fire ",
+            leftAr: "أَمْرُ اللَّهِ لِلنَّارِ أَنْ تَكُونَ بَرْدًا وَسَلَامًا عَلَى إِبْرَاهِيمَ",
+            leftEn: "Allah's command to the fire to be coolness and safety upon Ibrahim",
             rightAr: "«قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَى إِبْرَاهِيمَ» (٦٩) الْأَنْبِيَاءُ",
             rightEn: "\"We [Allah] said, 'O fire, be coolness and safety upon Abraham.'\" (21:69) Al-Anbiya"
           },
@@ -1113,8 +1123,8 @@
             rightEn: "\"Abraham was neither a Jew nor a Christian, but he was one inclining toward truth, a Muslim.\" (3:67) Ali 'Imran"
           },
           {
-            leftAr: "الآيَةُ لِيَطْمَئِنَّ قَلْبُ إِبْرَاهِيمَ",
-            leftEn: "The sign to bring tranquility to Ibrahim's heart",
+            leftAr: "آيَةُ الطُّيُورِ الْأَرْبَعَةِ لِيَطْمَئِنَّ قَلْبُ إِبْرَاهِيمَ",
+            leftEn: "The sign of the four birds to bring tranquility to Ibrahim's heart",
             rightAr: "«فَخُذْ أَرْبَعَةً مِنَ الطَّيْرِ فَصُرْهُنَّ إِلَيْكَ» (٢٦٠) الْبَقَرَةُ",
             rightEn: "\"Take four birds and commit them to yourself.\" (2:260) Al-Baqarah"
           },
@@ -1340,7 +1350,7 @@
       {
         id: 37, prophet: "musa", type: "mcq",
         qAr: "مَا الْآيَتَانِ اللَّتَانِ أَرَاهُمَا اللَّهُ لِمُوسَى ",
-        qEn: "What were the two signs Allah showed Musa </span> (Ta-Ha 20:20-22)?",
+        qEn: "What were the two signs Allah showed Musa (Ta-Ha 20:20-22)?",
         optsAr: [
           "تَحَوُّلُ الْعَصَا حَيَّةً تَسْعَى، وَخُرُوجُ الْيَدِ بَيْضَاءَ مِنْ غَيْرِ سُوءٍ",
           "تَفْجِيرُ الْعُيُونِ، وَإِنْزَالُ الْمَنِّ وَالسَّلْوَى",
@@ -1364,13 +1374,13 @@
         qAr: "مَا الْعَذَابُ الَّذِي ذَكَرَهُ اللَّهُ عَلَى آلِ فِرْعَوْنَ؟",
         qEn: "What punishments did Allah mention sending upon the people of Pharaoh?",
         optsAr: [
-          "نَقْصٍ مِنَ الثَّمَرَاتِ، وَالطُّوفَانَ وَالْجَرَادَ وَالْقُمَّلَ وَالضَّفَادِعَ وَالدَّمَ آيَاتٍ مُفَصَّلَاتٍ، ثُمَّ أَغْرَقَهُمْ",
+          "أَخَذَهُمُ اللَّهُ بِالسِّنِينَ وَنَقْصٍ مِنَ الثَّمَرَاتِ، وَأَرْسَلَ عَلَيْهِمُ الطُّوفَانَ وَالْجَرَادَ وَالْقُمَّلَ وَالضَّفَادِعَ وَالدَّمَ آيَاتٍ مُفَصَّلَاتٍ، ثُمَّ أَغْرَقَهُمْ",
           "الزِّلْزَالُ وَالْبُرْكَانُ وَالْقَحْطُ وَحْدَهُ",
           "الصَّاعِقَةُ وَالْخَسْفُ فَقَطْ",
           "الْبَرَدُ وَالْعَاصِفَةُ وَحْدَهُمَا"
         ],
         optsEn: [
-          "Shortage of fruits, the flood, locusts, lice, frogs, and blood as distinct signs, and finally drowning them",
+          "Years of famine and shortage of fruits, followed by the flood, locusts, lice, frogs, and blood as distinct signs, and finally drowning them",
           "Earthquakes, volcanoes, and drought alone",
           "Thunderbolts and sinking into the earth only",
           "Hail and storms alone"
@@ -1584,16 +1594,16 @@
       },
       {
         id: 47, prophet: "yusuf", type: "reflection",
-        qAr: "كَيْفَ تَبَيَّنَ صِدْقُ يُوسُفَ وَكَذِبُ مَنْ رَاوَدَتْهُ عَنْ نَفْسِهِ ",
-        qEn: "How was Yusuf's truthfulness and the woman's falsehood proven",
+        qAr: "كَيْفَ تَبَيَّنَ صِدْقُ يُوسُفَ وَكَذِبُ مَنْ رَاوَدَتْهُ عَنْ نَفْسِهِ فِي قَوْلِهِ تَعَالَى: <span class='quran-text'>«إِنْ كَانَ قَمِيصُهُ قُدَّ مِنْ قُبُلٍ فَصَدَقَتْ وَهُوَ مِنَ الْكَاذِبِينَ * وَإِنْ كَانَ قَمِيصُهُ قُدَّ مِنْ دُبُرٍ فَكَذَبَتْ وَهُوَ مِنَ الصَّادِقِينَ»</span> (يُوسُفَ ٢٦–٢٧)؟",
+        qEn: "How was Yusuf's truthfulness and the woman's falsehood proven in: <span class='quran-text'>\"If his shirt is torn from the front, then she has told the truth, and he is of the liars. But if his shirt is torn from the back, then she has lied, and he is of the truthful\"</span> (Yusuf 12:26-27)?",
         optsAr: [
-          "بِمَوْضِعِ قَدِّ الْقَمِيصِ",
+          "بِمَوْضِعِ قَدِّ الْقَمِيصِ؛ فَإِذَا قُدَّ مِنْ دُبُرٍ دَلَّ عَلَى هَرَبِهِ وَإِقْبَالِهَا عَلَيْهِ فَصَدَقَ وَكَذَبَتْ",
           "بِشَهَادَةِ الْمَلِكِ دُونَ قَرِينَةٍ",
           "بِإِقْرَارِ الْإِخْوَةِ",
           "بِإِلْقَاءِ الْقَمِيصِ فِي الْبِئْرِ"
         ],
         optsEn: [
-          "By the location of the tear in the shirt",
+          "By the location of the tear in the shirt; being torn from the back proved he was fleeing while she pursued him, proving him truthful and her a liar",
           "By the king's testimony without evidence",
           "By his brothers' confession",
           "By throwing the shirt into the well"
@@ -1671,8 +1681,8 @@
       // --- 14. هارون عليه السلام ---
       {
         id: 50, prophet: "harun", type: "mcq",
-        qAr: "لِمَاذَا لَمْ يُقَاوِمْ هَارُونُ بَنِي إِسْرَائِيلَ بِشِدَّةٍ فِي قَوْلِهِ تَعَالَى: <span class='quran-text'>«قَالَ يَا ابْنَ أُمَّ لَا تَأْخُذْ بِلِحْيَتِي وَلَا بِرَأْسِي ....»</span> (طه ٩٤)؟",
-        qEn: "Why did Harun not forcefully confront the Children of Israel in: <span class='quran-text'>\"[Aaron] said, 'O son of my mother, do not seize [me] by my beard or by my head...\"'\"</span> (Ta-Ha 20:94)?",
+        qAr: "لِمَاذَا لَمْ يُقَاوِمْ هَارُونُ بَنِي إِسْرَائِيلَ بِشِدَّةٍ فِي قَوْلِهِ تَعَالَى: <span class='quran-text'>«قَالَ يَا ابْنَ أُمَّ لَا تَأْخُذْ بِلِحْيَتِي وَلَا بِرَأْسِي إِنِّي خَشِيتُ أَنْ تَقُولَ فَرَّقْتَ بَيْنَ بَنِي إِسْرَائِيلَ وَلَمْ تَرْقُبْ قَوْلِي»</span> (طه ٩٤)؟",
+        qEn: "Why did Harun not forcefully confront the Children of Israel in: <span class='quran-text'>\"[Aaron] said, 'O son of my mother, do not seize [me] by my beard or by my head. Indeed, I feared that you would say, \"You caused division among the Children of Israel, and you did not observe [or await] my word\"'\"</span> (Ta-Ha 20:94)?",
         optsAr: [
           "لِأَنَّهُ خَشِيَ أَنْ يَقُولَ مُوسَى: فَرَّقْتَ بَيْنَ بَنِي إِسْرَائِيلَ وَلَمْ تَرْقُبْ قَوْلِي",
           "لِمُوَافَقَتِهِ لِلسَّامِرِيِّ عَلَى الْعِجْلِ",
@@ -1744,7 +1754,7 @@
         qAr: "مَا الْعَمَلُ الَّذِي أَشَادَ بِهِ الْحَدِيثُ فِي قَوْلِهِ: <span class='hadith-text'>«مَا أَكَلَ أَحَدٌ طَعَامًا قَطُّ خَيْرًا مِنْ أَنْ يَأْكُلَ مِنْ عَمَلِ يَدِهِ، وَإِنَّ نَبِيَّ اللَّهِ دَاوُودَ كَانَ يَأْكُلُ مِنْ عَمَلِ يَدِهِ»</span>؟",
         qEn: "What deed is praised in the Hadith: <span class='hadith-text'>\"Nobody has ever eaten a better meal than that which one has earned by working with one's own hands. The Prophet of Allah, Dawud, used to eat from the earnings of his manual labor\"</span>?",
         optsAr: [
-          "الْأَكْلُ مِنْ كَسبِ الْيَدِ",
+          "الْأَكْلُ مِنْ عَمَلِ الْيَدِ",
           "الْإِنْفَاقُ مِنَ الْغَنَائِمِ فَقَطْ",
           "الْعَمَلُ فِي التِّجَارَةِ الْبَحْرِيَّةِ",
           "جَمْعُ الْمَالِ دُونَ عَمَلٍ"
@@ -1788,13 +1798,13 @@
         qAr: "مَا الصَّنْعَةُ الَّتِي عَلَّمَهَا اللَّهُ دَاوُودَ فِي قَوْلِهِ تَعَالَى: <span class='quran-text'>«وَعَلَّمْنَاهُ صَنْعَةَ لَبُوسٍ لَكُمْ لِتُحْصِنَكُمْ مِنْ بَأْسِكُمْ»</span> (الْأَنْبِيَاءِ ٨٠)؟",
         qEn: "What craft did Allah teach Dawud in: <span class='quran-text'>\"And We taught him the fashioning of coats of mail to protect you from your [enemy in] battle\"</span> (Al-Anbiya 21:80)?",
         optsAr: [
-          "صَنْعَةَ الدُّرُوعِ",
+          "صَنْعَةَ لَبُوسٍ (الدُّرُوعِ) لِتُحْصِنَهُمْ مِنْ بَأْسِهِمْ",
           "صَنْعَةَ السُّفُنِ",
           "صَنْعَةَ الْفَخَّارِ",
           "صَنْعَةَ الْخِيَامِ"
         ],
         optsEn: [
-          "The crafting of armor",
+          "The crafting of coats of mail (armor) to protect them in battle",
           "Shipbuilding",
           "Pottery making",
           "Tent making"
@@ -1831,8 +1841,8 @@
       },
       {
         id: 57, prophet: "ayyub", type: "mcq",
-        qAr: "مَاذَا قَالَ اللّه لِأَيُّوبَ حِينَ خَرَّ عَلَيْهِ رِجْلُ جَرَادٍ مِنْ ذَهَبٍ فَجَعَلَ يَحْثِي فِي ثَوْبِهِ؟",
-        qEn: "What did Allah say to Ayyub when a shower of golden locusts fell upon him and he began gathering them in his garment?",
+        qAr: "مَاذَا قَالَ رَبُّهُ لِأَيُّوبَ حِينَ خَرَّ عَلَيْهِ رِجْلُ جَرَادٍ مِنْ ذَهَبٍ فَجَعَلَ يَحْثِي فِي ثَوْبِهِ؟",
+        qEn: "What did his Lord say to Ayyub when a shower of golden locusts fell upon him and he began gathering them in his garment?",
         optsAr: [
           "«أَلَمْ أَكُنْ أَغْنَيْتُكَ عَمَّا تَرَى؟»",
           "«هَلْ كَفَاكَ مَا أُوتِيتَ؟»",
@@ -1965,13 +1975,11 @@
     /* =========================================================================
        ٤. حالة اللعبة وإدارة الجولات
        ========================================================================= */
-   const state = {
+    const state = {
       lang: "ar",
       mode: "all", // "all" | "custom"
       selectedProphets: ["adam"],
       rounds: [], // 4 جولات في وضع جميع الأنبياء
-      // ... باقي الخصائص
-    };
       unlockedRound: 0,
       completedRounds: [false, false, false, false],
       currentRoundIndex: 0,
@@ -2046,6 +2054,8 @@
       modeCustomLabel: document.getElementById("mode-custom-label"),
       customProphetsBox: document.getElementById("custom-prophets-box"),
       selectProphetTitle: document.getElementById("select-prophet-title"),
+      selectedCountBadge: document.getElementById("selected-count-badge"),
+      clearProphetsBtn: document.getElementById("clear-prophets-btn"),
       prophetsGrid: document.getElementById("prophets-grid"),
       startGameBtn: document.getElementById("start-game-btn"),
 
@@ -2099,7 +2109,7 @@
       footerCopy: document.getElementById("footer-copy")
     };
 
-      function renderProphetsGrid() {
+    function renderProphetsGrid() {
       const t = UI_TEXT[state.lang];
       els.selectProphetTitle.textContent = t.selectProphet;
       els.clearProphetsBtn.textContent = t.clearSelection;
@@ -2139,6 +2149,7 @@
         els.modeAllBtn.className = "btn-palette rounded-2xl p-5 font-bold text-lg border-2 border-[#657166] bg-[#99CDD8] text-black shadow";
         els.modeCustomBtn.className = "btn-palette rounded-2xl p-5 font-bold text-lg border-2 border-[#657166]/40 bg-[#CFD6C4] text-black shadow";
         els.customProphetsBox.classList.add("hidden");
+        els.startGameBtn.disabled = false;
       } else {
         els.modeCustomBtn.className = "btn-palette rounded-2xl p-5 font-bold text-lg border-2 border-[#657166] bg-[#99CDD8] text-black shadow";
         els.modeAllBtn.className = "btn-palette rounded-2xl p-5 font-bold text-lg border-2 border-[#657166]/40 bg-[#CFD6C4] text-black shadow";
@@ -2523,7 +2534,7 @@
       updateModeButtons();
     });
 
-      els.clearProphetsBtn.addEventListener("click", () => {
+    els.clearProphetsBtn.addEventListener("click", () => {
       state.selectedProphets = [];
       renderProphetsGrid();
     });
