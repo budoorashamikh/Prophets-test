@@ -141,17 +141,20 @@
           </button>
         </div>
 
-        <!-- شبكة اختيار الأنبياء في الوضع المخصص -->
+<!-- شبكة اختيار الأنبياء في الوضع المخصص -->
         <div id="custom-prophets-box" class="hidden mb-6 text-start">
-          <div id="select-prophet-title" class="font-bold text-base mb-3 text-black">اخْتَارِي النَّبِيَّ:</div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div id="select-prophet-title" class="font-bold text-base text-black">اخْتَارِي النَّبِيَّ أَوْ أَكْثَرَ:</div>
+            <div class="flex items-center gap-2">
+              <span id="selected-count-badge" class="px-3 py-1 rounded-full bg-[#F3C3B2] text-black text-xs font-bold"></span>
+              <button id="clear-prophets-btn" type="button"
+                class="btn-palette px-3 py-1 rounded-full bg-[#CFD6C4] border border-[#657166]/40 text-black text-xs font-bold">
+                إِلْغَاءُ التَّحْدِيدِ
+              </button>
+            </div>
+          </div>
           <div id="prophets-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
-
-        <button id="start-game-btn" type="button"
-          class="btn-palette w-full sm:w-auto px-12 py-3.5 rounded-2xl bg-[#657166] text-white font-bold text-xl shadow-md">
-          ابْدَئِي
-        </button>
-      </div>
     </main>
 
     <!-- شاشة اللعب -->
@@ -1962,11 +1965,13 @@
     /* =========================================================================
        ٤. حالة اللعبة وإدارة الجولات
        ========================================================================= */
-    const state = {
+   const state = {
       lang: "ar",
       mode: "all", // "all" | "custom"
-      selectedProphet: "adam",
+      selectedProphets: ["adam"],
       rounds: [], // 4 جولات في وضع جميع الأنبياء
+      // ... باقي الخصائص
+    };
       unlockedRound: 0,
       completedRounds: [false, false, false, false],
       currentRoundIndex: 0,
@@ -2094,22 +2099,35 @@
       footerCopy: document.getElementById("footer-copy")
     };
 
-    function renderProphetsGrid() {
+      function renderProphetsGrid() {
+      const t = UI_TEXT[state.lang];
+      els.selectProphetTitle.textContent = t.selectProphet;
+      els.clearProphetsBtn.textContent = t.clearSelection;
+
+      const totalSelectedQuestions = QUESTIONS.filter(q => state.selectedProphets.includes(q.prophet)).length;
+      els.selectedCountBadge.textContent = t.selectedCount(state.selectedProphets.length, totalSelectedQuestions);
+      els.startGameBtn.disabled = state.mode === "custom" && state.selectedProphets.length === 0;
+
       els.prophetsGrid.innerHTML = "";
       PROPHETS.forEach(p => {
         const count = QUESTIONS.filter(q => q.prophet === p.id).length;
         const btn = document.createElement("button");
         btn.type = "button";
-        const isSelected = state.selectedProphet === p.id;
+        const isSelected = state.selectedProphets.includes(p.id);
         btn.className = `btn-palette p-3 rounded-2xl text-sm font-bold border text-start flex items-center justify-between gap-2 ${
           isSelected
-            ? "bg-[#99CDD8] border-[#657166] text-black shadow"
+            ? "bg-[#99CDD8] border-2 border-[#657166] text-black shadow"
             : "bg-[#FDE8D3] border-[#657166]/30 text-black"
         }`;
         const label = state.lang === "ar" ? p.ar : p.en;
-        btn.innerHTML = `<span>${label}</span><span class="px-2 py-0.5 rounded-full bg-[#DAEBE3] text-xs">${formatDisplayNum(count)}</span>`;
+        const checkMark = isSelected ? "✓ " : "";
+        btn.innerHTML = `<span>${checkMark}${label}</span><span class="px-2 py-0.5 rounded-full bg-[#DAEBE3] text-xs shrink-0">${formatDisplayNum(count)}</span>`;
         btn.addEventListener("click", () => {
-          state.selectedProphet = p.id;
+          if (state.selectedProphets.includes(p.id)) {
+            state.selectedProphets = state.selectedProphets.filter(id => id !== p.id);
+          } else {
+            state.selectedProphets.push(p.id);
+          }
           renderProphetsGrid();
         });
         els.prophetsGrid.appendChild(btn);
@@ -2184,7 +2202,8 @@
     }
 
     function startCustomMode() {
-      const filtered = QUESTIONS.filter(q => q.prophet === state.selectedProphet);
+      if (state.selectedProphets.length === 0) return;
+      const filtered = QUESTIONS.filter(q => state.selectedProphets.includes(q.prophet));
       state.currentQuestions = shuffle(filtered);
       state.currentIndex = 0;
       state.score = 0;
@@ -2502,6 +2521,11 @@
     els.modeCustomBtn.addEventListener("click", () => {
       state.mode = "custom";
       updateModeButtons();
+    });
+
+      els.clearProphetsBtn.addEventListener("click", () => {
+      state.selectedProphets = [];
+      renderProphetsGrid();
     });
 
     els.startGameBtn.addEventListener("click", () => {
